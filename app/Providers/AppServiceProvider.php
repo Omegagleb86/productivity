@@ -26,11 +26,13 @@ class AppServiceProvider extends ServiceProvider
         Paginator::defaultView('pagination::simple-tailwind');
 
         Gate::define('destroy-task', function (User $user, Task $task) {
-            return $user->permision == 1 or $task->category_id == 1;
+            return $user->permision == 1
+                || $task->category->user_id == $user->id;
         });
 
         Gate::define('edit-task', function (User $user, Task $task) {
-            return $user->permision == 1 or $task->category_id == 1;
+            return $user->permision == 1
+                || $task->category->user_id == $user->id;
         });
     }
 }

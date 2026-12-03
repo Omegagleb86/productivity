@@ -11,7 +11,7 @@ return new class extends Migration {
     public function up(): void
     {
         Schema::table('users', function (Blueprint $table) {
-            $table->string('theme')->default('standart')->comment('Тема пользователя');
+            $table->string('theme')->default('bearded-theme-arc')->comment('Тема пользователя');
         });
     }
 
